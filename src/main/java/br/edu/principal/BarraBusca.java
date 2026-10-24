@@ -45,7 +45,7 @@ public class BarraBusca extends VBox {
         setPrefWidth(440);
         setMaxWidth(440);
 
-        campo.setPromptText("Buscar cidade, estado ou país");
+        campo.setPromptText("País e cidade, ex.: Brasil Ceará Fortaleza");
         campo.setPrefHeight(46);
         campo.setStyle(ESTILO_CAMPO);
 
@@ -102,16 +102,16 @@ public class BarraBusca extends VBox {
     private void pesquisar() {
         String texto = campo.getText();
         long minha = ++busca;
-        servico.buscar(texto).whenComplete((lugares, erro) -> Platform.runLater(() -> {
+        servico.buscar(texto).whenComplete((resultado, erro) -> Platform.runLater(() -> {
             if (minha != busca) {
                 return; // chegou depois de o usuário já ter digitado outra coisa
             }
             if (erro != null) {
                 mostrarMensagem("Não foi possível buscar. Verifique a internet.");
-            } else if (lugares.isEmpty()) {
-                mostrarMensagem("Nenhum lugar encontrado.");
+            } else if (resultado.aviso() != null) {
+                mostrarMensagem(resultado.aviso());
             } else {
-                mostrarResultados(lugares);
+                mostrarResultados(resultado.lugares());
             }
         }));
     }
@@ -141,8 +141,11 @@ public class BarraBusca extends VBox {
     private void mostrarMensagem(String mensagem) {
         resultados.clear();
         linhas.clear();
-        lista.getChildren().setAll(texto(mensagem, 14, FontWeight.NORMAL, "#9fb0cf"));
-        lista.getChildren().get(0).setStyle("-fx-padding: 8 12 8 12;");
+        Label aviso = texto(mensagem, 14, FontWeight.NORMAL, "#9fb0cf");
+        aviso.setWrapText(true);
+        aviso.setMaxWidth(400);
+        aviso.setPadding(new Insets(8, 12, 8, 12));
+        lista.getChildren().setAll(aviso);
         ativo = -1;
         exibirLista();
     }
