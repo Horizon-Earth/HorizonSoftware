@@ -1,5 +1,8 @@
-package br.edu.principal;
+package br.edu.principal.servico;
 
+import br.edu.principal.modelo.Aviso;
+import br.edu.principal.modelo.NivelRisco;
+import br.edu.principal.modelo.PrevisaoDia;
 import java.time.DayOfWeek;
 import java.time.format.TextStyle;
 import java.util.ArrayList;
@@ -131,7 +134,7 @@ public final class AvaliadorRisco {
     }
 
     /** Nome do dia da semana em português: "Quinta" (completo) ou "Qui" (curto). */
-    static String diaDaSemana(DayOfWeek dia, boolean curto) {
+    public static String diaDaSemana(DayOfWeek dia, boolean curto) {
         Locale pt = Locale.forLanguageTag("pt-BR");
         String texto = dia.getDisplayName(curto ? TextStyle.SHORT : TextStyle.FULL, pt);
         texto = texto.replace(".", "");

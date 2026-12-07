@@ -1,5 +1,13 @@
-package br.edu.principal;
+package br.edu.principal.visao;
 
+import br.edu.principal.modelo.Aviso;
+import br.edu.principal.modelo.Clima;
+import br.edu.principal.modelo.CodigoTempo;
+import br.edu.principal.modelo.Local;
+import br.edu.principal.modelo.NivelRisco;
+import br.edu.principal.modelo.Previsao;
+import br.edu.principal.modelo.PrevisaoDia;
+import br.edu.principal.servico.AvaliadorRisco;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;

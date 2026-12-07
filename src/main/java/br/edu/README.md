@@ -6,7 +6,7 @@ Subpacotes Java que organizam as classes da aplicação.
 
 | Pasta | O que você encontra |
 | :--- | :--- |
-| 📁 [principal/](principal/README.md) | Classe Main que cria o planeta, a câmera, a iluminação e os controles de interação. |
+| 📁 [principal/](principal/README.md) | Pacote raiz com a classe Main e os subpacotes globo, modelo, servico e visao. |
 
 ---
 

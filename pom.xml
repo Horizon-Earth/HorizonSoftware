@@ -28,7 +28,7 @@
             <artifactId>javafx-graphics</artifactId>
             <version>${javafx.version}</version>
         </dependency>
-        <!-- Gson: lê as respostas em JSON das APIs de clima e de busca de lugares -->
+        <!-- Gson: lê as respostas em JSON das APIs e guarda as cidades recentes -->
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>

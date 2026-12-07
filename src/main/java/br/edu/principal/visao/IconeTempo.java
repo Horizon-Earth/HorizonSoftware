@@ -1,5 +1,6 @@
-package br.edu.principal;
+package br.edu.principal.visao;
 
+import br.edu.principal.modelo.CodigoTempo;
 import javafx.scene.Group;
 import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;

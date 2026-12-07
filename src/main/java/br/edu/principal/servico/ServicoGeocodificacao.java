@@ -1,5 +1,7 @@
-package br.edu.principal;
+package br.edu.principal.servico;
 
+import br.edu.principal.modelo.Local;
+import br.edu.principal.modelo.ResultadoBusca;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
@@ -18,10 +20,11 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
 /**
- * Transforma o texto digitado em cidades com coordenadas, usando o Open-Meteo.
+ * Busca de cidades pelo nome, como nos apps de clima: a pessoa digita o nome (mesmo pela metade)
+ * e recebe as cidades que combinam, com estado e país. Usa a busca do Open-Meteo.
  *
- * Regra da busca: é preciso digitar o PAÍS e o lugar. Só "Brasil" ou só "França" não vale.
- * Exemplos que valem: "França Paris", "Brasil Ceará Fortaleza", "Paris França".
+ * Também entende texto com mais palavras, como "Santa Cruz Brasil" ou "Fortaleza Ceará":
+ * as palavras que sobram servem para escolher o país ou o estado certo.
  * Os resultados são sempre cidades ou municípios, nunca países nem estados inteiros.
  */
 public class ServicoGeocodificacao {
@@ -30,44 +33,63 @@ public class ServicoGeocodificacao {
     private static final int MAXIMO_RESULTADOS = 8;
     private static final Set<String> LIGACOES = Set.of("de", "do", "da", "dos", "das", "e");
 
-    static final String AVISO_FORMATO = "Digite o país e a cidade, por exemplo: França Paris ou Brasil Ceará Fortaleza.";
-    static final String AVISO_NENHUM = "Nenhuma cidade encontrada. Use País Cidade (França Paris) ou País Estado Cidade (Brasil Ceará Fortaleza).";
+    public static final String AVISO_CURTO = "Digite pelo menos 2 letras.";
+    static final String AVISO_REGIAO = "Isso é um país ou estado. Digite o nome de uma cidade, por exemplo: Fortaleza.";
+    static final String AVISO_NENHUM = "Nenhuma cidade encontrada. Confira o nome ou acrescente o país, como \"Santa Cruz Brasil\".";
 
     /** Um resultado do Open-Meteo, com os dados extras usados só para filtrar. */
     record Candidato(Local local, String tipo, String codigoPais, String regiao) {
     }
 
-    public CompletableFuture<ResultadoBusca> buscar(String texto) {
-        List<String> palavras = palavras(texto);
-        if (palavras.size() < 2) {
-            return CompletableFuture.completedFuture(new ResultadoBusca(List.of(), AVISO_FORMATO));
-        }
+    /** Resultado de uma consulta com contexto: as cidades achadas e se apareceu algum país ou estado. */
+    record Parcial(List<Local> cidades, boolean achouRegiao) {
+    }
 
-        // Não sabemos qual parte do texto é a cidade, então testamos o fim ("Brasil Ceará Fortaleza")
-        // e o começo ("Paris França"). As outras palavras precisam bater com o país e o estado.
-        List<CompletableFuture<List<Local>>> consultas = new ArrayList<>();
+    public CompletableFuture<ResultadoBusca> buscar(String texto) {
+        String termo = texto == null ? "" : texto.trim();
+        if (termo.length() < 2) {
+            return CompletableFuture.completedFuture(new ResultadoBusca(List.of(), AVISO_CURTO));
+        }
+        List<String> palavras = palavras(termo);
+
+        // 1) O texto inteiro como nome de lugar ("São Paulo", "Rio de Janeiro", "Paris, França")
+        return ClienteHttp.baixar(uri(termo)).thenCompose(json -> {
+            List<Candidato> todos = interpretar(json);
+            List<Local> cidades = soCidades(todos);
+            if (!cidades.isEmpty() || palavras.size() < 2) {
+                return CompletableFuture.completedFuture(montar(cidades, temRegiao(todos)));
+            }
+            // 2) Nada achado: talvez sobraram palavras de país ou estado ("Santa Cruz Brasil")
+            return buscarComContexto(palavras);
+        });
+    }
+
+    private CompletableFuture<ResultadoBusca> buscarComContexto(List<String> palavras) {
+        List<CompletableFuture<Parcial>> consultas = new ArrayList<>();
         for (int[] d : divisoes(palavras.size())) {
             String nome = String.join(" ", palavras.subList(d[0], d[1]));
             List<String> contexto = new ArrayList<>(palavras.subList(0, d[0]));
             contexto.addAll(palavras.subList(d[1], palavras.size()));
             consultas.add(ClienteHttp.baixar(uri(nome))
                     .thenApply(json -> filtrar(interpretar(json), contexto))
-                    .handle((lista, erro) -> erro == null ? lista : null));
+                    .handle((parcial, erro) -> erro == null ? parcial : null));
         }
         return CompletableFuture.allOf(consultas.toArray(new CompletableFuture[0])).thenApply(v -> reunir(consultas));
     }
 
-    static ResultadoBusca reunir(List<CompletableFuture<List<Local>>> consultas) {
+    static ResultadoBusca reunir(List<CompletableFuture<Parcial>> consultas) {
         List<Local> todos = new ArrayList<>();
         Set<String> vistos = new HashSet<>();
+        boolean regiao = false;
         int falhas = 0;
-        for (CompletableFuture<List<Local>> consulta : consultas) {
-            List<Local> lista = consulta.join();
-            if (lista == null) {
+        for (CompletableFuture<Parcial> consulta : consultas) {
+            Parcial parcial = consulta.join();
+            if (parcial == null) {
                 falhas++;
                 continue;
             }
-            for (Local l : lista) {
+            regiao |= parcial.achouRegiao();
+            for (Local l : parcial.cidades()) {
                 if (vistos.add(normalizar(l.rotulo()))) {
                     todos.add(l);
                 }
@@ -76,10 +98,14 @@ public class ServicoGeocodificacao {
         if (falhas == consultas.size()) {
             throw new CompletionException(new IOException("Sem conexão com o serviço de busca"));
         }
-        if (todos.isEmpty()) {
-            return new ResultadoBusca(List.of(), AVISO_NENHUM);
+        return montar(todos, regiao);
+    }
+
+    private static ResultadoBusca montar(List<Local> cidades, boolean achouRegiao) {
+        if (!cidades.isEmpty()) {
+            return new ResultadoBusca(new ArrayList<>(cidades.subList(0, Math.min(MAXIMO_RESULTADOS, cidades.size()))), null);
         }
-        return new ResultadoBusca(new ArrayList<>(todos.subList(0, Math.min(MAXIMO_RESULTADOS, todos.size()))), null);
+        return new ResultadoBusca(List.of(), achouRegiao ? AVISO_REGIAO : AVISO_NENHUM);
     }
 
     private static URI uri(String nome) {
@@ -101,15 +127,15 @@ public class ServicoGeocodificacao {
         return palavras;
     }
 
-    /** Intervalos [início, fim) de palavras que podem ser o nome da cidade: o fim do texto e o começo, de 1 a 3 palavras. */
+    /** Intervalos [início, fim) de palavras que podem ser o nome da cidade: o começo e o fim do texto, de 1 a 3 palavras. */
     static List<int[]> divisoes(int total) {
         List<int[]> divisoes = new ArrayList<>();
         int maximo = Math.min(3, total - 1);
         for (int k = 1; k <= maximo; k++) {
-            divisoes.add(new int[]{total - k, total});
+            divisoes.add(new int[]{0, k});
         }
         for (int k = 1; k <= maximo; k++) {
-            divisoes.add(new int[]{0, k});
+            divisoes.add(new int[]{total - k, total});
         }
         return divisoes;
     }
@@ -133,15 +159,31 @@ public class ServicoGeocodificacao {
         return candidatos;
     }
 
-    /** Fica só com cidades e municípios cujo país (e estado, se digitado) batem com o resto do texto. */
-    static List<Local> filtrar(List<Candidato> candidatos, List<String> contexto) {
-        List<Local> aprovados = new ArrayList<>();
+    /** Só as cidades e municípios, sem repetidos. */
+    static List<Local> soCidades(List<Candidato> candidatos) {
+        List<Local> cidades = new ArrayList<>();
+        Set<String> vistos = new HashSet<>();
         for (Candidato c : candidatos) {
-            if (ehCidade(c.tipo()) && contextoBate(contexto, c)) {
-                aprovados.add(c.local());
+            if (ehCidade(c.tipo()) && vistos.add(normalizar(c.local().rotulo()))) {
+                cidades.add(c.local());
             }
         }
-        return aprovados;
+        return cidades;
+    }
+
+    static boolean temRegiao(List<Candidato> candidatos) {
+        return candidatos.stream().anyMatch(c -> !ehCidade(c.tipo()));
+    }
+
+    /** Fica com as cidades cujo país ou estado combinam com as palavras que sobraram. */
+    static Parcial filtrar(List<Candidato> candidatos, List<String> contexto) {
+        List<Candidato> combinam = new ArrayList<>();
+        for (Candidato c : candidatos) {
+            if (contextoBate(contexto, c)) {
+                combinam.add(c);
+            }
+        }
+        return new Parcial(soCidades(combinam), temRegiao(combinam));
     }
 
     /** Cidades e municípios sim; países (PCL), estados (ADM1) e regiões não. */
@@ -152,27 +194,22 @@ public class ServicoGeocodificacao {
         return tipo.startsWith("PPL") || tipo.equals("ADM2") || tipo.equals("ADM3") || tipo.equals("ADM4");
     }
 
-    /** Pelo menos uma palavra do contexto precisa ser o país, e as demais o estado ou o município. */
+    /** Cada palavra que sobrou precisa ser parte do país, do código do país, do estado ou do município. */
     static boolean contextoBate(List<String> contexto, Candidato c) {
         String pais = normalizar(c.local().pais());
         String codigo = normalizar(c.codigoPais());
         String estado = normalizar(c.local().estado());
         String regiao = normalizar(c.regiao());
-        boolean achouPais = false;
         for (String palavra : contexto) {
             String p = normalizar(palavra);
             if (p.length() < 2 || LIGACOES.contains(p)) {
                 continue;
             }
-            boolean noPais = p.equals(codigo) || pais.contains(p);
-            boolean noResto = estado.contains(p) || regiao.contains(p);
-            if (noPais) {
-                achouPais = true;
-            } else if (!noResto) {
+            if (!(p.equals(codigo) || pais.contains(p) || estado.contains(p) || regiao.contains(p))) {
                 return false;
             }
         }
-        return achouPais;
+        return true;
     }
 
     /** Minúsculas e sem acentos, para "Ceará" e "ceara" serem iguais. */

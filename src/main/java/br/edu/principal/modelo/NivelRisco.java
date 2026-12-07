@@ -1,4 +1,4 @@
-package br.edu.principal;
+package br.edu.principal.modelo;
 
 /** Nível de risco de uma área ou de um aviso. */
 public enum NivelRisco {

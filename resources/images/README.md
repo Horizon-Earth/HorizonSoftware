@@ -2,9 +2,14 @@
 
 Imagens e texturas utilizadas na interface ou na cena 3D.
 
-## 📌 Aguardando conteúdo
+## Arquivos desta pasta
 
-As texturas atuais são carregadas diretamente de `resources/`. Esta pasta ainda não recebeu recursos próprios.
+| Arquivo | Finalidade |
+| :--- | :--- |
+| [earth_texture.jpg](earth_texture.jpg) | Textura de superfície do planeta. |
+| [earth_specular.png](earth_specular.png) | Mapa de brilho dos oceanos. |
+| [clouds.png](clouds.png) | Camada de nuvens. |
+| [stars.jpg](stars.jpg) | Textura do céu estrelado. |
 
 ---
 

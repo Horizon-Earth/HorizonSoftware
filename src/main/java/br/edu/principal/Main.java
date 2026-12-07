@@ -1,5 +1,15 @@
 package br.edu.principal;
 
+import br.edu.principal.globo.CamadaAtmosfera;
+import br.edu.principal.globo.CamadaMarcadores;
+import br.edu.principal.globo.CameraOrbital;
+import br.edu.principal.globo.Planeta;
+import br.edu.principal.modelo.Local;
+import br.edu.principal.servico.AvaliadorRisco;
+import br.edu.principal.servico.ServicoClima;
+import br.edu.principal.servico.ServicoGeocodificacao;
+import br.edu.principal.visao.BarraBusca;
+import br.edu.principal.visao.PainelClima;
 import javafx.animation.AnimationTimer;
 import javafx.animation.Interpolator;
 import javafx.animation.KeyFrame;
@@ -26,7 +36,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 /**
- * Horizon Earth - V.1.3.0: busca de lugares e clima real.
+ * Horizon Earth - V.2.0.0: planeta mais bonito, marcador no lugar certo e base do histórico de desastres.
  *
  * O usuário busca uma cidade, estado ou país; a câmera voa até o lugar, um marcador aparece
  * e o painel mostra o clima de agora, a previsão de 7 dias e os riscos dos próximos dias.
@@ -43,6 +53,8 @@ public class Main extends Application {
     private final DoubleProperty reservado = new SimpleDoubleProperty(0);
 
     private Planeta planeta;
+    private CamadaAtmosfera atmosfera;
+    private CamadaMarcadores marcadores;
     private CameraOrbital camera;
     private PainelClima painel;
     private BarraBusca barra;
@@ -52,6 +64,8 @@ public class Main extends Application {
     public void start(Stage stage) {
         planeta = new Planeta();
         camera = new CameraOrbital();
+        atmosfera = new CamadaAtmosfera();
+        marcadores = new CamadaMarcadores();
 
         AmbientLight ambiente = new AmbientLight(Color.rgb(45, 50, 65));
         Group raiz3d = new Group(planeta, camera.luz(), ambiente, camera.camera());
@@ -83,7 +97,8 @@ public class Main extends Application {
         AnchorPane.setRightAnchor(painel, 0.0);
         nomeDoProjeto.setTranslateY(10);
 
-        StackPane raiz = new StackPane(cena3d, sobreposicao);
+        // de baixo para cima: cena 3D, halo da atmosfera, marcadores e, por último, os controles
+        StackPane raiz = new StackPane(cena3d, atmosfera, marcadores, sobreposicao);
         StackPane.setAlignment(cena3d, Pos.TOP_LEFT);
         cena3d.widthProperty().bind(raiz.widthProperty().subtract(reservado));
         cena3d.heightProperty().bind(raiz.heightProperty());
@@ -105,7 +120,11 @@ public class Main extends Application {
                 ultimo = agora;
                 tempo += dt;
                 camera.atualizar(dt, agora);
-                planeta.animar(tempo);
+                planeta.atualizar(dt);
+                double largura = cena3d.getWidth();
+                double altura = cena3d.getHeight();
+                atmosfera.atualizar(largura, altura, camera.distancia());
+                marcadores.atualizar(camera, largura, altura);
             }
         }.start();
 
@@ -119,7 +138,7 @@ public class Main extends Application {
     /** Chamado quando o usuário escolhe um lugar na lista da busca. */
     private void escolher(Local local) {
         localAtual = local;
-        planeta.marcar(local.latitude(), local.longitude());
+        marcadores.definirLugar(local.latitude(), local.longitude());
         camera.definirGiroAutomatico(false);
         camera.voarPara(local.latitude(), local.longitude());
         painel.mostrarCarregando(local);
@@ -150,7 +169,7 @@ public class Main extends Application {
 
     private void fecharPainel() {
         localAtual = null;
-        planeta.limparMarcador();
+        marcadores.limparLugar();
         camera.definirGiroAutomatico(true);
         barra.limpar();
         animarReservado(0, () -> painel.setVisible(false));

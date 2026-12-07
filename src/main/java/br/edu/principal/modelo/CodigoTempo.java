@@ -1,4 +1,4 @@
-package br.edu.principal;
+package br.edu.principal.modelo;
 
 /** Traduz os códigos de tempo da OMM (usados pelo Open-Meteo) para texto e tipo de ícone. */
 public final class CodigoTempo {

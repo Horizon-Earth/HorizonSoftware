@@ -1,4 +1,4 @@
-package br.edu.principal;
+package br.edu.principal.globo;
 
 import javafx.scene.PerspectiveCamera;
 import javafx.scene.PointLight;
@@ -80,6 +80,21 @@ public class CameraOrbital {
 
     public PointLight luz() {
         return luz;
+    }
+
+    /** Ângulo atual de giro em volta do planeta (yaw), em graus. */
+    public double yaw() {
+        return atualYaw;
+    }
+
+    /** Inclinação atual da câmera (pitch), em graus. */
+    public double pitch() {
+        return atualPitch;
+    }
+
+    /** Distância atual da câmera ao centro do planeta. */
+    public double distancia() {
+        return atualDist;
     }
 
     /** Liga o mouse (arrastar, scroll e duplo clique) a uma subcena 3D. */

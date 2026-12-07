@@ -1,4 +1,4 @@
-package br.edu.principal;
+package br.edu.principal.modelo;
 
 /** Um lugar do planeta, encontrado pela busca. */
 public record Local(String nome, String estado, String pais, double latitude, double longitude) {

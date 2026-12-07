@@ -1,5 +1,9 @@
-package br.edu.principal;
+package br.edu.principal.servico;
 
+import br.edu.principal.modelo.Clima;
+import br.edu.principal.modelo.Local;
+import br.edu.principal.modelo.Previsao;
+import br.edu.principal.modelo.PrevisaoDia;
 import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;

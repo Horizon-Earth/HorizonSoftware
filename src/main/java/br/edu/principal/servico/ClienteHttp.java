@@ -1,4 +1,4 @@
-package br.edu.principal;
+package br.edu.principal.servico;
 
 import java.io.IOException;
 import java.net.URI;

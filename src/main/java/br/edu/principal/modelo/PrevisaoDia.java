@@ -1,4 +1,4 @@
-package br.edu.principal;
+package br.edu.principal.modelo;
 
 import java.time.LocalDate;
 
