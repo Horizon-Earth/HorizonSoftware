@@ -1,11 +1,17 @@
-# 📁 wireframes
+# Wireframe do globo
 
-Esboços da disposição dos componentes e da estrutura das telas.
+Esboço da tela atual com os controles principais.
 
-## 📌 Aguardando conteúdo
+```text
++----------------------------------------------------------+
+| [ Buscar cidade, estado ou país                    ]    |
+|   Sugestões ou lugares recentes                         |
+|                                                          |
+|           Globo 3D                  Painel de clima     |
+|       Arraste para girar            Local selecionado   |
+|       Role para dar zoom            Agora / próximos dias|
+|                                     Avisos estimados    |
++----------------------------------------------------------+
+```
 
-Ainda não foram adicionados esboços de telas.
-
----
-
-[← Visão geral do projeto](../../../README.md) · [Pasta anterior](../README.md)
+O painel só aparece quando um lugar é escolhido. Consulte o [mockup registrado pela equipe](../mockups/V.final.jpeg).

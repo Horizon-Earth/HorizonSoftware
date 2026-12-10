@@ -83,7 +83,7 @@ As pastas abaixo separam as responsabilidades do projeto. Abra uma delas para ve
 
 | Pasta | O que você encontra |
 | :--- | :--- |
-| 🗄️ [database/](database/README.md) | Modelagem e estrutura do banco de dados; reúne DER, diagrama lógico e scripts SQL. |
+| 🗄️ [database/](database/README.md) | Modelos conceitual e lógico do histórico local em JSON, sem banco SQL. |
 | 📚 [docs/](docs/README.md) | Documentação produzida pela equipe sobre este projeto. Materiais externos de consulta pertencem a support/. |
 | 🎨 [resources/](resources/README.md) | Recursos consumidos pela aplicação durante sua execução, como imagens, ícones, FXML e CSS. Documentos de consulta pertencem a support/. |
 | 💻 [src/](src/README.md) | Código-fonte da aplicação, organizado em pacotes e classes. |

@@ -1,11 +1,5 @@
-# 📁 icons
+# Ícone do globo
 
-Ícones utilizados nas interfaces e nas janelas da aplicação.
+![Ícone do globo](globo.svg)
 
-## 📌 Aguardando conteúdo
-
-As texturas atuais são carregadas diretamente de `resources/`. Esta pasta ainda não recebeu recursos próprios.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+Recurso vetorial para apresentação, protótipo e futura adoção no aplicativo. A janela JavaFX não foi alterada.

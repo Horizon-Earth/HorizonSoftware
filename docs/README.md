@@ -11,10 +11,6 @@ Documentação produzida pela equipe sobre este projeto. Materiais externos de c
 | 📁 [ui-ux/](ui-ux/README.md) | Planejamento das interfaces e da experiência do usuário. |
 | 📁 [uml/](uml/README.md) | Diagramas UML de classes, casos de uso, sequência e atividades. |
 
-## 📌 Aguardando conteúdo
-
-Os materiais previstos para esta pasta ainda não foram adicionados ao repositório.
-
 ---
 
 [← Visão geral do projeto](../README.md)

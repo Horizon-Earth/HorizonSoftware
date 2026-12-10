@@ -1,11 +1,9 @@
-# 📁 scripts
+# Exemplo e leitura do histórico
 
-Scripts SQL para criação, alteração e carga de dados do banco.
+[recentes.exemplo.json](recentes.exemplo.json) é uma amostra de teste. Não copie por cima do histórico de outra pessoa. Para ver seu arquivo sem alterá-lo:
 
-## 📌 Aguardando conteúdo
+```bash
+python3 -m json.tool "$HOME/.horizon-earth/recentes.json"
+```
 
-O protótipo do planeta ainda não utiliza banco de dados. Esta pasta está reservada para uma eventual etapa de persistência; os modelos e scripts ainda não foram produzidos.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+A aplicação cria o arquivo ao registrar uma escolha. Se ainda não existir, use o exemplo deste diretório. Não há script SQL a aplicar neste módulo.
