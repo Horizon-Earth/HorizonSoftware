@@ -1,4 +1,8 @@
-# Modelo lógico do histórico em JSON
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Modelo lógico (DL)
+
+[HorizonSoftware](../../README.md) · [Dados e persistência](../README.md)
 
 O arquivo é um vetor UTF-8 de objetos do tipo `Local`. A posição zero é a busca mais recente.
 

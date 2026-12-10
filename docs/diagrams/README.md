@@ -1,4 +1,10 @@
-# Fluxo da busca e da consulta de clima
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Arquitetura e fluxos
+
+[HorizonSoftware](../../README.md) · [Documentação do projeto](../README.md)
+
+Acompanhe o fluxo do programa do início ao resultado.
 
 ```mermaid
 flowchart LR

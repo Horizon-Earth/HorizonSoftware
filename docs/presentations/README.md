@@ -1,4 +1,8 @@
-# Pitch da Horizon Earth (10 min) e demonstração (3 min)
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Apresentação e demonstração
+
+[HorizonSoftware](../../README.md) · [Documentação do projeto](../README.md)
 
 Roteiro em slides textuais para a equipe adaptar. Distribuam as falas de modo que todos participem.
 

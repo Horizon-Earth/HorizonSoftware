@@ -1,55 +1,42 @@
-# Horizon Earth — Globo 3D (V.2.0.0)
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/globo.svg" width="48" height="48" alt="">
 
-Globo 3D interativo da Terra em JavaFX. A pessoa busca uma cidade, um estado ou um país, a câmera voa até o lugar e o painel mostra o clima de agora, a previsão de 7 dias e os riscos dos próximos dias.
+# HorizonSoftware · Globo 3D
 
-## O que já funciona
-- Esfera 3D com textura de satélite da NASA (Blue Marble)
-- Oceano com brilho e continentes foscos
-- Nuvens, halo de atmosfera e céu estrelado ao fundo
-- Câmera orbital: arrastar o mouse gira o planeta e o scroll dá zoom
-- Busca de cidades, estados e países, com sugestões de cidades populares
-- Cidades pesquisadas recentemente ficam salvas no computador
-- Marcador no lugar escolhido e voo da câmera até ele
-- Painel com o clima de agora e a previsão de 7 dias (só aparece depois que um lugar é escolhido)
-- Avisos de risco com base na previsão dos próximos dias
-- Base para registrar desastres no globo (terremoto, tempestade, incêndio, vulcão, enchente e seca)
+**Explore a Terra e consulte o clima de um lugar.** Projeto desktop em JavaFX 3D · versão **2.0.0**.
 
-## Tecnologias
-- Java 17 e JavaFX 21.0.2
-- Gson, para ler as respostas em JSON das APIs e guardar as cidades recentes
-- Maven com o javafx-maven-plugin
-- Open-Meteo, para a busca de lugares e o clima
+[Como executar](#como-executar) · [Documentação](docs/README.md) · [Roteiro da apresentação](docs/presentations/README.md) · [Horizon Earth](https://github.com/Horizon-Earth)
 
-## Estrutura do código
+## O que dá pra fazer
 
-```text
-src/main/java/br/edu/principal/
-├── Main.java
-├── globo/      Cena 3D: planeta, câmera, atmosfera e marcadores
-├── modelo/     Dados: lugares, clima, previsão, avisos e desastres
-├── servico/    APIs, avaliação de risco e histórico de buscas
-└── visao/      Interface: barra de busca, painel de clima e ícones
+- Arrastar para girar o globo e usar a roda do mouse para aproximar.
+- Buscar uma cidade, um estado ou um país. O globo aponta o local encontrado e guarda até cinco escolhas recentes.
+- Ver o clima atual, a previsão de sete dias e avisos estimados a partir da previsão. Eles não substituem alertas oficiais.
+
+O histórico de desastres ainda não está completo. Este módulo abre separado do Login e da Agenda.
+
+![Mockup do HorizonSoftware com o globo e o painel de clima](docs/ui-ux/mockups/V.final.jpeg)
+
+## Como executar
+
+Você precisa de **JDK 17 ou superior** e **Maven**. Na raiz do repositório, rode:
+
+```bash
+mvn clean compile javafx:run
 ```
 
-## Como rodar no Eclipse
-1. `File > Import... > Maven > Existing Maven Projects` e escolha a pasta que contém o `pom.xml`.
-2. Botão direito no projeto > `Run As > Maven build...` (com os três pontinhos).
-3. No campo **Goals**, digite: `clean compile javafx:run`
-4. Clique em **Run**. Na primeira vez o Maven baixa o JavaFX, então precisa de internet.
+No Eclipse, importe como **Existing Maven Project** e execute os objetivos Maven `clean compile javafx:run`. Na primeira execução o Maven baixa dependências. A busca de lugares e a previsão também precisam de internet.
 
-Pelo terminal: `mvn clean compile javafx:run`
+## Onde encontrar cada coisa
 
-Requer Java 17 ou superior. A busca de lugares e o clima também precisam de internet.
+- [Código Java](src/main/java/br/edu/principal/README.md): globo, modelos de dados, serviços e tela.
+- [Histórico local](database/README.md): modelo dos locais recentes em JSON. Não exige MySQL.
+- [Fluxo da consulta de clima](docs/diagrams/README.md) e [diagrama de classes](docs/uml/README.md).
+- [Texturas e créditos](resources/images/README.md) e [documentos de apoio](support/README.md).
 
-## Imagens (resources/images)
-- `earth_texture.jpg` — mapa-múndi equirretangular (4096x2048), NASA Blue Marble
-- `earth_specular.png` — mapa de brilho (branco = oceano brilhante)
-- `clouds.png` — camada de nuvens
-- `stars.jpg` — céu estrelado, gerado para o projeto
+## Versões anteriores
 
-Todas são opcionais: sem elas o programa roda com cores simples.
-
-## Histórico de versões
+<details>
+<summary>Ver a evolução do projeto</summary>
 
 | Versão | Nome | O que mudou |
 | :--- | :--- | :--- |
@@ -61,41 +48,6 @@ Todas são opcionais: sem elas o programa roda com cores simples.
 | V.0.2.0 | Esfera com iluminação | A esfera ganhou iluminação na cena. |
 | V.0.1.0 | Esfera básica | Primeira versão: uma esfera 3D em JavaFX. |
 
-## O que falta (próximos passos)
-- Abrir o globo pelo menu do [LoginSystem](https://github.com/Horizon-Earth/LoginSystem). O globo é executado de forma independente na versão atual.
-- Histórico de desastres (a base já foi criada na V.2.0.0)
-- População e notícias por país
+</details>
 
-## Equipe
-
-Projeto livre de POO da [Horizon Earth](https://github.com/Horizon-Earth), IFCE Campus Maranguape.
-
-## Créditos
-Clima e busca de lugares: Open-Meteo.com.
-Textura da Terra: NASA Visible Earth (Blue Marble), domínio público.
-
----
-
-<!-- estrutura-guia:inicio -->
-## 🗂️ Organização do repositório
-
-As pastas abaixo separam as responsabilidades do projeto. Abra uma delas para ver seus arquivos, suas subpastas e o estado do conteúdo.
-
-| Pasta | O que você encontra |
-| :--- | :--- |
-| 🗄️ [database/](database/README.md) | Modelos conceitual e lógico do histórico local em JSON, sem banco SQL. |
-| 📚 [docs/](docs/README.md) | Documentação produzida pela equipe sobre este projeto. Materiais externos de consulta pertencem a support/. |
-| 🎨 [resources/](resources/README.md) | Recursos consumidos pela aplicação durante sua execução, como imagens, ícones, FXML e CSS. Documentos de consulta pertencem a support/. |
-| 💻 [src/](src/README.md) | Código-fonte da aplicação, organizado em pacotes e classes. |
-| 🧰 [support/](support/README.md) | Materiais externos e auxiliares usados como apoio ao desenvolvimento. |
-
-### Arquivos da raiz
-
-| Arquivo | Finalidade |
-| :--- | :--- |
-| [.gitignore](.gitignore) | Arquivos locais e gerados que o Git deve ignorar. |
-| [LICENSE](LICENSE) | Condições de uso e distribuição sob a licença MIT. |
-| [pom.xml](pom.xml) | Dependências, compilação e execução do projeto Maven. |
-
-**Execução:** abra a raiz como projeto Maven e use `mvn clean compile javafx:run`. Fontes em `src/main/java/`; texturas em `resources/images/`.
-<!-- estrutura-guia:fim -->
+[Licença MIT](LICENSE) para os materiais próprios. Dados do [Open-Meteo](https://open-meteo.com/en/docs) e textura da Terra do acervo [NASA Visible Earth](https://visibleearth.nasa.gov/).

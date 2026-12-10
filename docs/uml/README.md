@@ -1,4 +1,8 @@
-# Diagrama de classes do globo
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Modelagem UML
+
+[HorizonSoftware](../../README.md) · [Documentação do projeto](../README.md)
 
 Recorte das classes usadas na busca, posicionamento e previsão.
 
