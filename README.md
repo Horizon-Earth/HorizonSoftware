@@ -79,7 +79,6 @@ As pastas abaixo separam as responsabilidades do projeto. Abra uma delas para ve
 
 | Pasta | O que você encontra |
 | :--- | :--- |
-| ⚙️ [.github/](.github/README.md) | Templates de colaboração e configurações do GitHub Actions. |
 | 🗄️ [database/](database/README.md) | Modelagem e estrutura do banco de dados; reúne DER, diagrama lógico e scripts SQL. |
 | 📚 [docs/](docs/README.md) | Documentação produzida pela equipe sobre este projeto. Materiais externos de consulta pertencem a support/. |
 | 🎨 [resources/](resources/README.md) | Recursos consumidos pela aplicação durante sua execução, como imagens, ícones, FXML e CSS. Documentos de consulta pertencem a support/. |
