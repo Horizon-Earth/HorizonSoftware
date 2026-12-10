@@ -1,11 +1,18 @@
-# 📁 uml
+# Diagrama de classes do globo
 
-Diagramas UML de classes, casos de uso, sequência e atividades.
+Recorte das classes usadas na busca, posicionamento e previsão.
 
-## 📌 Aguardando conteúdo
-
-Os diagramas UML previstos ainda não foram adicionados.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+```mermaid
+classDiagram
+    Main --|> Application
+    Main ..> BarraBusca
+    Main ..> CameraOrbital
+    Main ..> PainelClima
+    Main ..> ServicoGeocodificacao
+    Main ..> ServicoClima
+    Main ..> AvaliadorRisco
+    BarraBusca ..> HistoricoBuscas
+    HistoricoBuscas --> Local
+    ServicoGeocodificacao ..> ResultadoBusca
+    ResultadoBusca --> Local
+```

@@ -7,13 +7,6 @@ Materiais externos e auxiliares usados como apoio ao desenvolvimento.
 | Pasta | O que você encontra |
 | :--- | :--- |
 | 📁 [documents/](documents/README.md) | Guias da disciplina, apostilas, artigos e manuais utilizados para consulta. |
-| 📁 [references/](references/README.md) | Links de documentações oficiais, exemplos e outras referências técnicas consultadas. |
-| 📁 [tutorials/](tutorials/README.md) | Tutoriais e passos de instalação, configuração e execução das tecnologias do projeto. |
-| 📁 [videos/](videos/README.md) | Links de vídeos e videoaulas usados como apoio. Registre título e URL no README, evitando arquivos de vídeo grandes. |
-
-## 📌 Aguardando conteúdo
-
-Os materiais previstos para esta pasta ainda não foram adicionados ao repositório.
 
 ---
 

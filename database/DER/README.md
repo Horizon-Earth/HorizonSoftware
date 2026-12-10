@@ -1,11 +1,17 @@
-# 📁 DER
+# Modelo conceitual dos lugares recentes
 
-Diagramas Entidade-Relacionamento e arquivos editáveis de modelagem do banco.
+O diagrama representa o arquivo JSON usado no código. Não há tabelas SQL nem relacionamento com o banco dos outros módulos.
 
-## 📌 Aguardando conteúdo
+```mermaid
+erDiagram
+    HISTORICO_LOCAL ||--o{ LOCAL : "registra até cinco"
+    LOCAL {
+        string nome
+        string estado
+        string pais
+        double latitude
+        double longitude
+    }
+```
 
-O protótipo do planeta ainda não utiliza banco de dados. Esta pasta está reservada para uma eventual etapa de persistência; os modelos e scripts ainda não foram produzidos.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+O índice da lista indica a ordem de uso. `Desastre` é um modelo do código, não uma entidade persistida nesse histórico.
