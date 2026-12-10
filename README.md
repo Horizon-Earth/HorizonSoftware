@@ -19,7 +19,6 @@ Globo 3D interativo da Terra em JavaFX. A pessoa busca uma cidade, um estado ou 
 - Gson, para ler as respostas em JSON das APIs e guardar as cidades recentes
 - Maven com o javafx-maven-plugin
 - Open-Meteo, para a busca de lugares e o clima
-- GitHub Actions, que compila o projeto a cada push e pull request na `main`
 
 ## Estrutura do código
 
@@ -63,8 +62,13 @@ Todas são opcionais: sem elas o programa roda com cores simples.
 | V.0.1.0 | Esfera básica | Primeira versão: uma esfera 3D em JavaFX. |
 
 ## O que falta (próximos passos)
+- Abrir o globo pelo menu do [LoginSystem](https://github.com/Horizon-Earth/LoginSystem). O globo é executado de forma independente na versão atual.
 - Histórico de desastres (a base já foi criada na V.2.0.0)
 - População e notícias por país
+
+## Equipe
+
+Projeto livre de POO da [Horizon Earth](https://github.com/Horizon-Earth), IFCE Campus Maranguape.
 
 ## Créditos
 Clima e busca de lugares: Open-Meteo.com.
