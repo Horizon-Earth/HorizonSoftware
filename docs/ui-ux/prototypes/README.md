@@ -1,4 +1,10 @@
-# Protótipo de navegação do globo
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Fluxo de navegação
+
+[HorizonSoftware](../../../README.md) · [Interface e experiência de uso](../README.md)
+
+Siga um cenário de uso do começo ao fim.
 
 1. Abrir a aplicação: o globo aparece, sem painel.
 2. Digitar uma cidade ou escolher um lugar recente.

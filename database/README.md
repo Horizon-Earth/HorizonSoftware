@@ -1,4 +1,8 @@
-# Persistência local do HorizonSoftware
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Dados e persistência
+
+[HorizonSoftware](../README.md)
 
 O globo não usa MySQL. O único dado persistido pelo módulo é a lista de lugares recentes, em `~/.horizon-earth/recentes.json`. Clima e previsão vêm do Open-Meteo e não são gravados nesse arquivo.
 

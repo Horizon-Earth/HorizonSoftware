@@ -1,4 +1,8 @@
-# Modelo conceitual dos lugares recentes
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Diagrama entidade-relacionamento (DER)
+
+[HorizonSoftware](../../README.md) · [Dados e persistência](../README.md)
 
 O diagrama representa o arquivo JSON usado no código. Não há tabelas SQL nem relacionamento com o banco dos outros módulos.
 

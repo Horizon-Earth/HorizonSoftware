@@ -1,8 +1,12 @@
-# 📁 modelo
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/globo.svg" width="34" height="34" alt="">
+
+# Modelos de dados
+
+[HorizonSoftware](../../../../../../../README.md) · [Ponto de entrada e pacotes](../README.md)
 
 Dados da aplicação: lugares, clima, previsão, avisos de risco e desastres. Só guardam informação, sem tela e sem acesso à internet.
 
-## Arquivos desta pasta
+## Arquivos e finalidade
 
 | Arquivo | Finalidade |
 | :--- | :--- |
@@ -16,7 +20,3 @@ Dados da aplicação: lugares, clima, previsão, avisos de risco e desastres. S�
 | [NivelRisco.java](NivelRisco.java) | Níveis de risco: baixo, médio e alto. |
 | [Desastre.java](Desastre.java) | Ocorrência de desastre natural. |
 | [TipoDesastre.java](TipoDesastre.java) | Tipos de desastre e a cor de cada um no mapa. |
-
----
-
-[← Visão geral do projeto](../../../../../../../README.md) · [Pasta anterior](../README.md)
