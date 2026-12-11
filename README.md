@@ -12,7 +12,7 @@
 - Buscar uma cidade, um estado ou um país. O globo aponta o local encontrado e guarda até cinco escolhas recentes.
 - Ver o clima atual, a previsão de sete dias e avisos estimados a partir da previsão. Eles não substituem alertas oficiais.
 
-O histórico de desastres ainda não está completo. Este módulo abre separado do Login e da Agenda.
+O histórico de buscas ajuda a retomar as últimas cidades consultadas. O globo também possui uma camada de marcadores coloridos para representar ocorrências de desastres naturais.
 
 ![Mockup do HorizonSoftware com o globo e o painel de clima](docs/ui-ux/mockups/V.final.jpeg)
 
@@ -40,7 +40,7 @@ No Eclipse, importe como **Existing Maven Project** e execute os objetivos Maven
 
 | Versão | Nome | O que mudou |
 | :--- | :--- | :--- |
-| V.2.0.0 (atual) | Planeta mais bonito | Planeta mais bonito, marcador no lugar certo e base do histórico de desastres. |
+| V.2.0.0 (atual) | Planeta mais bonito | Cena 3D aprimorada, marcação de lugares e camada visual para ocorrências de desastres. |
 | V.1.4.0 | Busca por país e cidade e novo fundo | A busca passou a encontrar países e cidades, e a cena ganhou um novo fundo. |
 | V.1.3.0 | Busca de lugares e clima real | Busca de lugares e clima real do local escolhido. |
 | V.1.2.0 | Câmera orbital e movimento suave | Câmera que orbita o planeta e movimentos mais suaves. |

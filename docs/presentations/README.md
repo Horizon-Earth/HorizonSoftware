@@ -9,11 +9,11 @@ Roteiro em slides textuais para a equipe adaptar. Distribuam as falas de modo qu
 | Slide | Tempo | O que mostrar |
 | --- | --- | --- |
 | 1. Projeto e equipe | 1 min | Apresentar Horizon Earth, integrantes e objetivo. |
-| 2. Problema e solução | 2 min | Facilitar a leitura de informações ambientais com globo e painéis; explicar por que autenticação e agenda são módulos separados. |
+| 2. Problema e solução | 2 min | Mostrar como o globo e os painéis facilitam a leitura de informações ambientais e explicar o papel de cada módulo. |
 | 3. Tecnologias e POO | 2 min | Java/JavaFX, MySQL nos módulos de Login e Agenda, API e JSON no globo. Mostrar `Main`, `Local`, `ServicoClima` e `ContatoDAO`. |
-| 4. Funcionalidades | 2 min | Login, CRUD de contatos, seleção de um lugar e previsão. Só mostrar integração se estiver publicada e testada. |
+| 4. Funcionalidades | 2 min | Demonstrar autenticação, gerenciamento de contatos, busca de lugares, previsão e histórico de buscas. |
 | 5. Desafios e aprendizados | 2 min | Coordenadas, dependência de rede, separação de responsabilidades e persistência. Explicar como o projeto trata cada ponto. |
-| 6. Resultados e próximos passos | 1 min | Distinguir as funções demonstráveis do histórico de desastres e da navegação entre módulos, que ainda precisam ser concluídos na versão auditada. |
+| 6. Resultados | 1 min | Retomar um exemplo de uso: achar um lugar, interpretar a previsão e recuperar uma busca recente. |
 
 ## Demonstração prática
 
@@ -21,4 +21,4 @@ Roteiro em slides textuais para a equipe adaptar. Distribuam as falas de modo qu
 - 0:45–1:40: salvar e buscar um contato fictício na Agenda.
 - 1:40–3:00: escolher Fortaleza no globo, mostrar a movimentação da câmera, a previsão e um aviso se houver.
 
-Se os módulos ainda forem separados, deixe os aplicativos preparados e diga isso. Para queda de rede, prepare uma gravação e identifique-a como demonstração gravada.
+Deixe as três janelas preparadas para alternar entre elas durante a demo. Se a rede falhar, use uma gravação identificada como demonstração gravada.

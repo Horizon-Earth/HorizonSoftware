@@ -6,4 +6,4 @@
 
 ![Ícone do globo](globo.svg)
 
-Recurso vetorial para apresentação, protótipo e futura adoção no aplicativo. A janela JavaFX não foi alterada.
+Recurso vetorial para os materiais de apresentação e documentação do globo.
