@@ -1,123 +1,131 @@
-<p align="left">
-  <img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/globo.svg" width="48" height="48" alt="Ícone do HorizonSoftware">
-</p>
+# Horizon Earth — Aplicação integrada
 
-# HorizonSoftware — Globo 3D
+Aplicação desktop JavaFX que reúne os três projetos da equipe em um único programa: autenticação de usuários, exploração do globo 3D e agenda de contatos.
 
-**Explore a Terra e consulte informações climáticas de diferentes lugares.** Aplicação desktop desenvolvida em Java e JavaFX 3D · versão **2.0.0**.
+## O que está integrado
 
-[Como executar](#como-executar) · [Funcionalidades](#funcionalidades) · [Documentação](docs/README.md) · [Horizon Earth](https://github.com/Horizon-Earth)
+- **LoginSystem:** cadastro e login local, sessão do usuário e autenticação Google opcional com OAuth 2.0/PKCE.
+- **HorizonSoftware:** globo 3D, busca de cidades/países, clima atual, previsão de sete dias e marcadores.
+- **Agenda de Contatos:** cadastro, pesquisa, edição e remoção de contatos.
 
-## Objetivo
+O login é a porta de entrada. Depois de autenticar, o usuário chega a uma única janela com as abas **Globo 3D** e **Agenda de contatos**. A opção **Sair** encerra a sessão e retorna à tela de autenticação.
 
-Apresentar informações geográficas e climáticas em uma interface visual e interativa, facilitando a exploração de lugares e a consulta de condições ambientais.
-
-## Funcionalidades
-
-- Girar o globo com o mouse e aproximar ou afastar a câmera.
-- Buscar cidades, estados e países.
-- Posicionar no globo o local encontrado.
-- Consultar condições climáticas atuais e previsão para os próximos sete dias.
-- Exibir avisos estimados a partir da previsão. Esses avisos são informativos e não substituem alertas oficiais.
-- Manter até cinco lugares consultados recentemente.
-- Exibir marcadores visuais relacionados a ocorrências de desastres naturais.
-
-## Demonstração visual
-
-![Mockup do HorizonSoftware com o globo e o painel de clima](docs/ui-ux/mockups/V.final.jpeg)
-
-<sub>A imagem acima é um mockup de interface, não uma captura de tela de execução.</sub>
-
-## Tecnologias utilizadas
-
-- **Java 17**
-- **JavaFX 21** para a interface e a cena 3D
-- **Maven** para gerenciamento e execução do projeto
-- **Gson** para leitura e gravação dos dados locais em JSON
-- **Open-Meteo** para dados meteorológicos e consultas relacionadas
-
-## Como executar
-
-### Requisitos
+## Requisitos
 
 - JDK 17 ou superior.
-- Maven instalado.
-- Conexão com a internet para consultar lugares e dados meteorológicos.
+- Maven 3.8 ou superior.
+- MySQL 8 ou superior em execução.
+- Conexão com a internet para busca geográfica, dados meteorológicos e login Google.
 
-### Execução pelo terminal
+## Preparar os bancos de dados
 
-Clone o repositório e execute os comandos na pasta raiz:
+Os dois bancos foram mantidos separados para preservar os esquemas originais e evitar migrações destrutivas.
 
-~~~bash
-git clone https://github.com/Horizon-Earth/HorizonSoftware.git
-cd HorizonSoftware
-mvn clean compile javafx:run
-~~~
+Crie o banco e a tabela do LoginSystem:
 
-Na primeira execução, o Maven fará o download das dependências necessárias.
+```bash
+mysql -u root -p < database/login/schema.sql
+```
 
-### Execução pelo Eclipse
+Crie a estrutura da Agenda:
 
-1. Abra o Eclipse.
-2. Selecione **File → Import → Existing Maven Projects**.
-3. Escolha a pasta clonada.
-4. Aguarde a importação das dependências.
-5. Execute o objetivo Maven `clean compile javafx:run`.
+```bash
+mysql -u root -p < database/agenda/schema.sql
+```
 
-## Dados e persistência local
+### Configurar o LoginSystem
 
-O projeto não utiliza MySQL. O histórico de lugares recentes é armazenado localmente em `~/.horizon-earth/recentes.json`. A aplicação cria esse arquivo quando registra uma consulta.
+Copie `resources/db.properties.example` para `resources/db.properties` e preencha os valores do seu MySQL. O arquivo real é ignorado pelo Git e não deve ser publicado.
 
-A pasta [database/](database/README.md) reúne a documentação do formato de dados e um arquivo JSON de exemplo. Não há script SQL para executar.
+É possível sobrescrever as propriedades por variáveis de ambiente:
 
-## Organização do repositório
+- `LOGINSYSTEM_DB_URL`
+- `LOGINSYSTEM_DB_USER`
+- `LOGINSYSTEM_DB_PASSWORD`
 
-~~~text
-HorizonSoftware/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── pom.xml
-├── src/          # Código-fonte Java
-├── resources/    # Ícones, imagens e recursos usados pela aplicação
-├── database/     # Documentação e exemplo do histórico local em JSON
-├── docs/         # UML, diagramas, wireframes, mockups e apresentações
-└── support/      # Materiais de apoio
-~~~
+### Configurar a Agenda
 
-## Documentação
+A Agenda aceita as variáveis:
 
-- [Visão geral da documentação](docs/README.md)
-- [Código-fonte e pacotes](src/README.md)
-- [Diagrama de classes](docs/uml/README.md)
-- [Fluxo e arquitetura](docs/diagrams/README.md)
-- [Interface, wireframes e mockups](docs/ui-ux/README.md)
-- [Dados e persistência local](database/README.md)
-- [Recursos visuais e créditos](resources/README.md)
-- [Materiais de apoio](support/README.md)
-- [Roteiro da apresentação](docs/presentations/README.md)
+- `AGENDA_DB_URL` (padrão: `jdbc:mysql://localhost:3306/agenda_contatos`)
+- `AGENDA_DB_USER` (padrão: `root`)
+- `AGENDA_DB_PASSWORD`
 
-## Equipe
+Para compatibilidade com a versão anterior da Agenda, `DB_SENHA` continua sendo aceita como alternativa para a senha.
 
-Projeto desenvolvido pela equipe **Horizon Earth**. Consulte os [integrantes e suas funções no perfil da organização](https://github.com/Horizon-Earth#equipe).
+### Login com Google (opcional)
 
-## Versões anteriores
+Copie `resources/google.properties.example` para `resources/google.properties` e configure as credenciais OAuth 2.0 do tipo **Aplicativo para computador (Desktop)**. Sem essas credenciais, o login local continua disponível. Nunca publique o Client Secret.
 
-<details>
-<summary>Ver a evolução do projeto</summary>
+## Executar durante o desenvolvimento
 
-| Versão | Nome | O que mudou |
-| :--- | :--- | :--- |
-| V.2.0.0 (atual) | Planeta mais bonito | Cena 3D aprimorada, marcação de lugares e camada visual para ocorrências de desastres. |
-| V.1.4.0 | Busca por país e cidade e novo fundo | A busca passou a encontrar países e cidades, e a cena ganhou um novo fundo. |
-| V.1.3.0 | Busca de lugares e clima real | Busca de lugares e clima real do local escolhido. |
-| V.1.2.0 | Câmera orbital e movimento suave | Câmera que orbita o planeta e movimentos mais suaves. |
-| V.1.0.0 | Globo com mapa-múndi | O mapa-múndi foi aplicado à esfera, que virou um globo. |
-| V.0.2.0 | Esfera com iluminação | A esfera ganhou iluminação na cena. |
-| V.0.1.0 | Esfera básica | Primeira versão: uma esfera 3D em JavaFX. |
+Na raiz do projeto:
 
-</details>
+```bash
+mvn clean javafx:run
+```
 
-## Créditos e licença
+## Testar e gerar o JAR
 
-Os dados meteorológicos são fornecidos pelo [Open-Meteo](https://open-meteo.com/en/docs). A textura da Terra e os demais recursos externos possuem seus créditos registrados na documentação do projeto. Os materiais próprios seguem a [licença MIT](LICENSE).
+Executar os testes e construir o artefato:
+
+```bash
+mvn clean verify
+```
+
+O JAR integrado é gerado em:
+
+```text
+target/horizon-earth-3.0.0.jar
+```
+
+Executar o JAR:
+
+```bash
+java -jar target/horizon-earth-3.0.0.jar
+```
+
+O JAR empacota as dependências Java e os recursos do projeto. Como JavaFX inclui bibliotecas nativas específicas do sistema operacional, use o artefato produzido para o mesmo sistema em que ele será executado. O fluxo de CI gera artefatos separados para Windows e Linux.
+
+A verificação de empacotamento usada pelo CI pode ser executada manualmente:
+
+```bash
+java -jar target/horizon-earth-3.0.0.jar --smoke-test
+```
+
+O teste de fumaça verifica se classes e recursos essenciais dos três módulos estão presentes no JAR. Ele não substitui um teste visual da interface nem uma validação de conexão com os bancos.
+
+## Testes automatizados
+
+```bash
+mvn test
+```
+
+Os testes unitários da Agenda não exigem MySQL. O teste de interface original só é habilitado quando a variável `DISPLAY` está definida e requer ambiente gráfico e banco de dados preparado.
+
+## Estrutura principal
+
+```text
+src/main/java/
+├── br/edu/principal/                 # Aplicação e globo 3D
+├── loginsystem/                      # Autenticação e sessão
+└── com/mycompany/agendacontatos/     # Agenda de contatos
+
+resources/
+├── icons/                            # Ícones do login e do Horizon
+├── images/                           # Imagens
+├── style.css                         # Estilo do login
+└── com/mycompany/agendacontatos/     # FXML, CSS e imagens da Agenda
+
+database/
+├── login/                            # Schema e migração do LoginSystem
+└── agenda/                           # Schema da Agenda
+```
+
+## Observações operacionais
+
+- O login e a Agenda usam bancos distintos: `loginsystem` e `agenda_contatos`.
+- O globo e a consulta meteorológica não dependem do MySQL.
+- O histórico de lugares recentes continua em `~/.horizon-earth/recentes.json`.
+- O login Google é opcional; o login local não depende da configuração OAuth.
+- As credenciais reais ficam fora do controle de versão.

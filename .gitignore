@@ -6,6 +6,12 @@ bin/
 out/
 *.class
 
+# Configurações locais e segredos
+resources/db.properties
+resources/google.properties
+.env
+.env.*
+
 # Eclipse
 .project
 .classpath
