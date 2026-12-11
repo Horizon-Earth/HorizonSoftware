@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="600" prefWidth="900" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17" fx:controller="com.mycompany.agendacontatos.PrimaryController">
+ <padding><Insets bottom="24" left="24" right="24" top="24" /></padding>
+ <top>
+  <VBox spacing="12">
+   <Label styleClass="marca" text="HORIZON EARTH" />
+   <Label prefHeight="21.0" prefWidth="300.0" styleClass="titulo" text="Agenda de contatos" />
+   <Label text="Cadastre seus contatos ou selecione uma pessoa na tabela para editar." />
+   <GridPane hgap="12" vgap="10">
+    <columnConstraints><ColumnConstraints minWidth="80" /><ColumnConstraints hgrow="ALWAYS" /></columnConstraints>
+    <Label text="Nome *" GridPane.rowIndex="0" />
+    <TextField fx:id="campoNome" promptText="Nome completo" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+    <Label text="Telefone *" GridPane.rowIndex="1" />
+    <TextField fx:id="campoTelefone" promptText="(85) 99999-9999" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+    <Label text="E-mail" GridPane.rowIndex="2" />
+    <TextField fx:id="campoEmail" promptText="Opcional" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+            <rowConstraints>
+               <RowConstraints />
+               <RowConstraints />
+               <RowConstraints />
+            </rowConstraints>
+   </GridPane>
+   <HBox spacing="10">
+    <Button fx:id="botaoAdicionar" onAction="#adicionarContato" styleClass="primario" text="Adicionar" />
+    <Button fx:id="botaoSalvar" disable="true" onAction="#salvarEdicao" text="Salvar edição" />
+    <Button fx:id="botaoRemover" disable="true" onAction="#removerContato" text="Remover" />
+    <Button fx:id="botaoLimpar" onAction="#limparCampos" text="Limpar campos" />
+   </HBox>
+   <TextField fx:id="campoBusca" promptText="Buscar pelo nome..." />
+   <Label fx:id="mensagem" minHeight="34" text="Pronto para cadastrar." wrapText="true" />
+   <padding><Insets bottom="12" /></padding>
+  </VBox>
+ </top>
+ <center>
+  <TableView fx:id="tabelaContatos">
+   <placeholder><Label text="Nenhum contato encontrado." /></placeholder>
+   <columns>
+    <TableColumn fx:id="colunaNome" prefWidth="280" text="Nome" />
+    <TableColumn fx:id="colunaTelefone" prefWidth="208.0" text="Telefone" />
+    <TableColumn fx:id="colunaEmail" prefWidth="322.0" text="E-mail" />
+   </columns>
+  </TableView>
+ </center>
+ <bottom>
+  <HBox spacing="20">
+   <padding><Insets top="12" /></padding>
+   <Label fx:id="totalContatos" text="0 cadastrados" />
+  </HBox>
+ </bottom>
+</BorderPane>
