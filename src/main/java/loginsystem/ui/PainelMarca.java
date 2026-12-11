@@ -1,5 +1,6 @@
 package loginsystem.ui;
 
+import java.net.URL;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -13,20 +14,14 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import loginsystem.util.Recursos;
 
-/**
- * Visual compartilhado entre TelaLogin e TelaCadastro: lado esquerdo do
- * card (imagem + marca), card central, fundo e configuração da janela.
- */
 final class PainelMarca {
 
     static final String CAMINHO_ICONES = "resources/icons/";
-    static final String CAMINHO_MAPA   = "resources/images/logo.png";
-    static final String CAMINHO_CSS    = "resources/style.css";
+    static final String CAMINHO_MAPA = "resources/images/logo.png";
 
     private PainelMarca() {
     }
 
-    /** Monta a cena completa: fundo + card (imagem à esquerda, formulário à direita). */
     static Scene criarCena(VBox formulario) {
         HBox card = new HBox(criarPainelImagem(), formulario);
         card.setMaxSize(860, 600);
@@ -36,11 +31,13 @@ final class PainelMarca {
         raiz.getStyleClass().add("fundo-janela");
 
         Scene cena = new Scene(raiz, 1100, 720);
-        cena.getStylesheets().add("file:" + CAMINHO_CSS);
+        URL css = PainelMarca.class.getResource("/style.css");
+        if (css != null) {
+            cena.getStylesheets().add(css.toExternalForm());
+        }
         return cena;
     }
 
-    /** Aplica a cena na janela (ícone, título, tamanho mínimo). */
     static void exibir(Stage palco, Scene cena) {
         if (palco.getIcons().isEmpty()) {
             Image icone = Recursos.iconeJanela(CAMINHO_ICONES + "globo.png");
@@ -60,7 +57,6 @@ final class PainelMarca {
         }
     }
 
-    // ==================== LADO ESQUERDO DO CARD: IMAGEM ====================
     private static StackPane criarPainelImagem() {
         ImageView mapa = Recursos.carregarImagem(CAMINHO_MAPA);
         mapa.setFitHeight(300);
@@ -73,7 +69,6 @@ final class PainelMarca {
 
         Label nomeMarca = new Label("Horizon Earth");
         nomeMarca.getStyleClass().add("nome-marca-card");
-
         Label slogan = new Label("Monitoramento de clima e riscos do planeta.");
         slogan.getStyleClass().add("slogan-card");
 
@@ -83,7 +78,7 @@ final class PainelMarca {
         StackPane.setAlignment(identidade, Pos.BOTTOM_LEFT);
 
         HBox bolinhas = new HBox(6,
-            criarBolha(false), criarBolha(false), criarBolha(true));
+                criarBolha(false), criarBolha(false), criarBolha(true));
         bolinhas.setMaxSize(Region.USE_PREF_SIZE, Region.USE_PREF_SIZE);
         StackPane.setAlignment(bolinhas, Pos.BOTTOM_CENTER);
         StackPane.setMargin(bolinhas, new Insets(0, 0, 24, 0));
