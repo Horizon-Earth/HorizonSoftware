@@ -24,12 +24,12 @@ public class Alertas {
         alerta.showAndWait();
     }
 
-    /** Erro de conexão com o banco (MySQL desligado, senha errada no db.properties...). */
+    /** Erro ao acessar o banco H2 armazenado localmente. */
     public static void mostrarErroBanco() {
-        mostrarErro("Erro de conexão",
-                "Não foi possível acessar o banco de dados.\n"
-                + "Verifique se o MySQL está em execução e se o arquivo "
-                + "resources/db.properties está correto.");
+        mostrarErro("Erro ao acessar os dados",
+                "Não foi possível acessar o banco de dados local.\n"
+                + "Verifique se o aplicativo tem permissão para gravar na pasta "
+                + "pessoal do usuário e se há espaço disponível no disco.");
     }
 
     /** Alerta informativo genérico. */
