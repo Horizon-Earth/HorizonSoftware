@@ -103,7 +103,7 @@ public class TelaLogin {
                 tarefa.getException().printStackTrace();
                 Alertas.mostrarErroBanco();
             });
-            Thread thread = new Thread(tarefa, "login-mysql");
+            Thread thread = new Thread(tarefa, "login-local");
             thread.setDaemon(true);
             thread.start();
         });
