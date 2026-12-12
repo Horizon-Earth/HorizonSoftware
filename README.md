@@ -1,123 +1,96 @@
-<p align="left">
-  <img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/globo.svg" width="48" height="48" alt="Ícone do HorizonSoftware">
-</p>
+# Horizon Earth — Aplicação integrada (v3.0.3)
 
-# HorizonSoftware — Globo 3D
+Aplicação desktop JavaFX que reúne os três projetos da equipe em um único programa: autenticação de usuários, exploração do globo 3D e agenda de contatos.
 
-**Explore a Terra e consulte informações climáticas de diferentes lugares.** Aplicação desktop desenvolvida em Java e JavaFX 3D · versão **2.0.0**.
+## O que está integrado
 
-[Como executar](#como-executar) · [Funcionalidades](#funcionalidades) · [Documentação](docs/README.md) · [Horizon Earth](https://github.com/Horizon-Earth)
+- **LoginSystem:** cadastro e login local, sessão do usuário e autenticação Google opcional com OAuth 2.0/PKCE.
+- **HorizonSoftware:** globo 3D, busca de cidades/países, clima atual, previsão de sete dias e marcadores.
+- **Agenda de Contatos:** cadastro, pesquisa, edição e remoção de contatos.
 
-## Objetivo
+O login é a porta de entrada. Depois de autenticar, o usuário chega a uma única janela com as abas **Globo 3D** e **Agenda de contatos**. A opção **Sair** encerra a sessão e retorna à tela de autenticação.
 
-Apresentar informações geográficas e climáticas em uma interface visual e interativa, facilitando a exploração de lugares e a consulta de condições ambientais.
+## Para executar o aplicativo
 
-## Funcionalidades
+O pacote distribuído contém as dependências Java, JavaFX e o banco local H2. Não é necessário instalar MySQL, Docker, Maven, configurar senhas de banco ou executar scripts SQL.
 
-- Girar o globo com o mouse e aproximar ou afastar a câmera.
-- Buscar cidades, estados e países.
-- Posicionar no globo o local encontrado.
-- Consultar condições climáticas atuais e previsão para os próximos sete dias.
-- Exibir avisos estimados a partir da previsão. Esses avisos são informativos e não substituem alertas oficiais.
-- Manter até cinco lugares consultados recentemente.
-- Exibir marcadores visuais relacionados a ocorrências de desastres naturais.
+**Único requisito externo:** Java Runtime (JRE) 17 ou superior instalado no computador.
 
-## Demonstração visual
+Abra um terminal na pasta onde está o arquivo e execute:
 
-![Mockup do HorizonSoftware com o globo e o painel de clima](docs/ui-ux/mockups/V.final.jpeg)
+**Windows**
+```powershell
+java -jar horizon-earth-3.0.3.jar
+```
 
-<sub>A imagem acima é um mockup de interface, não uma captura de tela de execução.</sub>
+**Linux**
+```bash
+java -jar horizon-earth-3.0.3.jar
+```
 
-## Tecnologias utilizadas
+Use o pacote gerado para o mesmo sistema operacional do computador. O CI publica um JAR para Windows e outro para Linux, pois o JavaFX inclui componentes nativos específicos da plataforma.
 
-- **Java 17**
-- **JavaFX 21** para a interface e a cena 3D
-- **Maven** para gerenciamento e execução do projeto
-- **Gson** para leitura e gravação dos dados locais em JSON
-- **Open-Meteo** para dados meteorológicos e consultas relacionadas
+## Banco de dados automático
 
-## Como executar
+No primeiro uso, o aplicativo cria automaticamente as tabelas de login e de contatos. Os dados ficam salvos localmente na pasta do usuário:
 
-### Requisitos
+- Windows: `%USERPROFILE%\\.horizon-earth\\data`
+- Linux: `~/.horizon-earth/data`
 
-- JDK 17 ou superior.
-- Maven instalado.
-- Conexão com a internet para consultar lugares e dados meteorológicos.
+O banco é persistente: fechar e abrir o programa novamente não apaga contas nem contatos. Não há servidor externo para configurar.
 
-### Execução pelo terminal
+Os arquivos em `database/login/` e `database/agenda/` documentam a estrutura criada pelo próprio aplicativo. **Não precisam ser executados manualmente.**
 
-Clone o repositório e execute os comandos na pasta raiz:
+## Login com Google (opcional)
 
-~~~bash
-git clone https://github.com/Horizon-Earth/HorizonSoftware.git
-cd HorizonSoftware
-mvn clean compile javafx:run
-~~~
+O cadastro e o login tradicionais funcionam sem configurar serviços externos. A autenticação Google é opcional e exige credenciais OAuth 2.0 próprias do tipo **Aplicativo para computador (Desktop)**. Sem essas credenciais, basta usar usuário e senha.
 
-Na primeira execução, o Maven fará o download das dependências necessárias.
+## Globo e dados meteorológicos
 
-### Execução pelo Eclipse
+A pesquisa de locais e a consulta meteorológica precisam de conexão com a internet. O banco local, o cadastro, o login tradicional e a Agenda não precisam de internet depois que o JAR e o Java estiverem disponíveis.
 
-1. Abra o Eclipse.
-2. Selecione **File → Import → Existing Maven Projects**.
-3. Escolha a pasta clonada.
-4. Aguarde a importação das dependências.
-5. Execute o objetivo Maven `clean compile javafx:run`.
+## Testes e geração do JAR (desenvolvimento)
 
-## Dados e persistência local
+Para compilar e executar os testes automatizados:
 
-O projeto não utiliza MySQL. O histórico de lugares recentes é armazenado localmente em `~/.horizon-earth/recentes.json`. A aplicação cria esse arquivo quando registra uma consulta.
+```bash
+mvn --batch-mode clean verify
+```
 
-A pasta [database/](database/README.md) reúne a documentação do formato de dados e um arquivo JSON de exemplo. Não há script SQL para executar.
+O arquivo é gerado em:
 
-## Organização do repositório
+```text
+target/horizon-earth-3.0.3.jar
+```
 
-~~~text
-HorizonSoftware/
-├── README.md
-├── LICENSE
-├── .gitignore
-├── pom.xml
-├── src/          # Código-fonte Java
-├── resources/    # Ícones, imagens e recursos usados pela aplicação
-├── database/     # Documentação e exemplo do histórico local em JSON
-├── docs/         # UML, diagramas, wireframes, mockups e apresentações
-└── support/      # Materiais de apoio
-~~~
+O smoke test valida classes, recursos e a inicialização real das tabelas do banco empacotado:
 
-## Documentação
+```bash
+java -jar target/horizon-earth-3.0.3.jar --smoke-test
+```
 
-- [Visão geral da documentação](docs/README.md)
-- [Código-fonte e pacotes](src/README.md)
-- [Diagrama de classes](docs/uml/README.md)
-- [Fluxo e arquitetura](docs/diagrams/README.md)
-- [Interface, wireframes e mockups](docs/ui-ux/README.md)
-- [Dados e persistência local](database/README.md)
-- [Recursos visuais e créditos](resources/README.md)
-- [Materiais de apoio](support/README.md)
-- [Roteiro da apresentação](docs/presentations/README.md)
+Resultado esperado:
 
-## Equipe
+```text
+HORIZON_DATABASE_OK
+HORIZON_SMOKE_TEST_OK
+```
 
-Projeto desenvolvido pela equipe **Horizon Earth**. Consulte os [integrantes e suas funções no perfil da organização](https://github.com/Horizon-Earth#equipe).
+## Estrutura principal
 
-## Versões anteriores
+```text
+src/main/java/
+├── br/edu/principal/                 # Aplicação e globo 3D
+├── loginsystem/                      # Autenticação, sessão e banco local
+└── com/mycompany/agendacontatos/     # Agenda de contatos
 
-<details>
-<summary>Ver a evolução do projeto</summary>
+resources/
+├── icons/                            # Ícones do login e do Horizon
+├── images/                           # Imagens
+├── style.css                         # Estilo do login
+└── com/mycompany/agendacontatos/     # FXML, CSS e imagens da Agenda
 
-| Versão | Nome | O que mudou |
-| :--- | :--- | :--- |
-| V.2.0.0 (atual) | Planeta mais bonito | Cena 3D aprimorada, marcação de lugares e camada visual para ocorrências de desastres. |
-| V.1.4.0 | Busca por país e cidade e novo fundo | A busca passou a encontrar países e cidades, e a cena ganhou um novo fundo. |
-| V.1.3.0 | Busca de lugares e clima real | Busca de lugares e clima real do local escolhido. |
-| V.1.2.0 | Câmera orbital e movimento suave | Câmera que orbita o planeta e movimentos mais suaves. |
-| V.1.0.0 | Globo com mapa-múndi | O mapa-múndi foi aplicado à esfera, que virou um globo. |
-| V.0.2.0 | Esfera com iluminação | A esfera ganhou iluminação na cena. |
-| V.0.1.0 | Esfera básica | Primeira versão: uma esfera 3D em JavaFX. |
-
-</details>
-
-## Créditos e licença
-
-Os dados meteorológicos são fornecidos pelo [Open-Meteo](https://open-meteo.com/en/docs). A textura da Terra e os demais recursos externos possuem seus créditos registrados na documentação do projeto. Os materiais próprios seguem a [licença MIT](LICENSE).
+database/
+├── login/                            # Documentação do esquema de usuários
+└── agenda/                           # Documentação do esquema de contatos
+```

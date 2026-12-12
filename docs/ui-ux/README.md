@@ -4,12 +4,15 @@
 
 [HorizonSoftware](../../README.md) · [Documentação do projeto](../README.md)
 
-Planejamento das interfaces e da experiência do usuário.
+Documentação das interfaces e da experiência do usuário.
 
-## Onde encontrar cada parte
+## Documentos
 
-| Pasta | O que você encontra |
+| Documento | Conteúdo |
 | :--- | :--- |
-| [mockups/](mockups/README.md) | Representações visuais detalhadas da aparência das telas. |
-| [prototypes/](prototypes/README.md) | Protótipos e registros da navegação e interação entre telas. |
-| [wireframes/](wireframes/README.md) | Esboços da disposição dos componentes e da estrutura das telas. |
+| [Identidade visual](identidade-visual.md) | Direção visual, cores, tipografia e componentes observados no módulo do globo. |
+| [Mockups](mockups/README.md) | Referências visuais e estado dos mockups. |
+| [Protótipos](prototypes/README.md) | Fluxo de navegação e cenários de uso. |
+| [Wireframes](wireframes/README.md) | Estrutura e disposição dos componentes da tela. |
+
+O guia de identidade visual registra a implementação existente; não substitui nem altera os estilos próprios dos módulos de autenticação e Agenda.

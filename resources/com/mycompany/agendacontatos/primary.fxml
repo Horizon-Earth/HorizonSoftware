@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Rectangle2D?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="760" prefWidth="1120" styleClass="app-shell"
+            xmlns:fx="http://javafx.com/fxml/1"
+            xmlns="http://javafx.com/javafx/17"
+            fx:controller="com.mycompany.agendacontatos.PrimaryController">
+    <padding>
+        <Insets bottom="24" left="30" right="30" top="24" />
+    </padding>
+
+    <top>
+        <VBox spacing="20" styleClass="top-stack">
+            <HBox alignment="CENTER_LEFT" spacing="18" styleClass="hero-header">
+                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                    <Label styleClass="titulo" text="Agenda de contatos" />
+                </VBox>
+                <HBox alignment="CENTER_RIGHT" spacing="20" styleClass="cabecalho-lateral">
+                    <VBox alignment="CENTER" spacing="3">
+                        <ImageView fitHeight="50" fitWidth="50" preserveRatio="true"
+                                   smooth="true" mouseTransparent="true" styleClass="logo-agenda">
+                            <image><Image url="@images/fundo.png" /></image>
+                            <viewport><Rectangle2D minX="245" minY="45" width="765" height="765" /></viewport>
+                        </ImageView>
+                        <Label styleClass="marca-logo" text="Horizon Earth" />
+                    </VBox>
+                </HBox>
+            </HBox>
+
+            <VBox spacing="16" styleClass="cartao formulario-cartao">
+                <HBox alignment="CENTER_LEFT" spacing="16">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS">
+                        <Label styleClass="titulo-secao" text="Adicionar ou editar contato" />
+                        <Label styleClass="texto-secundario"
+                               text="Preencha os dados e selecione uma ação."
+                               wrapText="true" />
+                    </VBox>
+                    <Label styleClass="legenda-obrigatorio" text="* Obrigatório" />
+                </HBox>
+
+                <GridPane hgap="16" vgap="8" styleClass="formulario-grid">
+                    <columnConstraints>
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.333" />
+                        <ColumnConstraints hgrow="ALWAYS" percentWidth="33.334" />
+                    </columnConstraints>
+                    <rowConstraints><RowConstraints /></rowConstraints>
+
+                    <VBox spacing="7" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="label-campo" text="Nome *" />
+                        <TextField fx:id="campoNome" accessibleText="Nome obrigatório"
+                                   promptText="Nome completo" />
+                    </VBox>
+                    <VBox spacing="7" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="label-campo" text="Telefone *" />
+                        <TextField fx:id="campoTelefone" accessibleText="Telefone obrigatório"
+                                   promptText="(85) 99999-9999" />
+                    </VBox>
+                    <VBox spacing="7" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                        <Label styleClass="label-campo" text="E-mail" />
+                        <TextField fx:id="campoEmail" accessibleText="E-mail opcional"
+                                   promptText="voce@exemplo.com" />
+                    </VBox>
+                </GridPane>
+
+                <HBox alignment="CENTER_LEFT" spacing="10" styleClass="acoes-formulario">
+                    <Button fx:id="botaoAdicionar" onAction="#adicionarContato"
+                            styleClass="primario" text="Adicionar contato" />
+                    <Button fx:id="botaoSalvar" disable="true" onAction="#salvarEdicao"
+                            text="Salvar edição" />
+                    <Button fx:id="botaoRemover" disable="true" styleClass="perigo"
+                            text="Remover" onAction="#removerContato" />
+                    <Button fx:id="botaoLimpar" onAction="#limparCampos" text="Limpar campos" />
+                </HBox>
+
+                <Label fx:id="mensagem" minHeight="36" styleClass="mensagem"
+                       text="Pronto para cadastrar." wrapText="true" />
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="18" styleClass="lista-cabecalho">
+                <VBox spacing="3" HBox.hgrow="ALWAYS">
+                    <Label styleClass="titulo-secao" text="Seus contatos" />
+                    <Label styleClass="texto-secundario"
+                           text="Selecione uma linha para carregar os dados no formulário."
+                           wrapText="true" />
+                </VBox>
+                <TextField fx:id="campoBusca" accessibleText="Buscar contato pelo nome"
+                           promptText="Buscar pelo nome..." styleClass="campo-busca" />
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox styleClass="cartao tabela-cartao">
+            <BorderPane.margin><Insets top="10" /></BorderPane.margin>
+            <TableView fx:id="tabelaContatos" accessibleText="Lista de contatos"
+                       VBox.vgrow="ALWAYS">
+                <columnResizePolicy>
+                    <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+                </columnResizePolicy>
+                <placeholder>
+                    <Label fx:id="estadoTabela" styleClass="placeholder-tabela"
+                           text="Nenhum contato cadastrado ainda." wrapText="true" />
+                </placeholder>
+                <columns>
+                    <TableColumn fx:id="colunaNome" minWidth="140" prefWidth="360" text="Nome" />
+                    <TableColumn fx:id="colunaTelefone" minWidth="130" prefWidth="210" text="Telefone" />
+                    <TableColumn fx:id="colunaEmail" minWidth="150" prefWidth="320" text="E-mail" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="14" styleClass="rodape">
+            <Label fx:id="totalContatos" styleClass="contador-rodape" text="0 cadastrados" />
+            <Label styleClass="rodape-texto"
+                   text="Horizon Earth  ·  Selecione um contato para editar ou remover." />
+        </HBox>
+    </bottom>
+</BorderPane>
