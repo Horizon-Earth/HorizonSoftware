@@ -28,6 +28,7 @@ public final class Launcher {
             verificarRecurso("/style.css");
             verificarRecurso("/icons/globo.png");
             verificarRecurso("/images/logo.png");
+            verificarRecurso("/images/painel-espacial.png");
             verificarRecurso("/com/mycompany/agendacontatos/primary.fxml");
             verificarRecurso("/com/mycompany/agendacontatos/estilo.css");
             verificarRecurso("/com/mycompany/agendacontatos/images/fundo.png");
