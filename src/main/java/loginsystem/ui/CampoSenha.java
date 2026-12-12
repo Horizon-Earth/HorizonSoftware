@@ -32,6 +32,10 @@ public class CampoSenha extends StackPane {
         // Os dois campos compartilham o mesmo texto
         campoOculto.textProperty().bindBidirectional(campoVisivel.textProperty());
 
+        ImageView iconeCadeado = Recursos.criarIcone(PainelMarca.CAMINHO_ICONES + "cadeado.png", 18, 18);
+        iconeCadeado.getStyleClass().add("icone-campo");
+        iconeCadeado.setMouseTransparent(true);
+
         Button botaoOlho = new Button();
         botaoOlho.setGraphic(iconeOlhoAberto);
         botaoOlho.getStyleClass().add("botao-olho");
@@ -56,7 +60,9 @@ public class CampoSenha extends StackPane {
             fade.play();
         });
 
-        getChildren().addAll(campoOculto, campoVisivel, botaoOlho);
+        getChildren().addAll(campoOculto, campoVisivel, iconeCadeado, botaoOlho);
+        StackPane.setAlignment(iconeCadeado, Pos.CENTER_LEFT);
+        StackPane.setMargin(iconeCadeado, new Insets(0, 0, 0, 16));
         StackPane.setAlignment(botaoOlho, Pos.CENTER_RIGHT);
         StackPane.setMargin(botaoOlho, new Insets(0, 14, 0, 0));
         getStyleClass().add("caixa-senha-card");
