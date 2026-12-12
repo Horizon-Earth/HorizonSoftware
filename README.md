@@ -1,4 +1,4 @@
-# Horizon Earth — Aplicação integrada
+# Horizon Earth — Aplicação integrada (v3.0.1)
 
 Aplicação desktop JavaFX que reúne os três projetos da equipe em um único programa: autenticação de usuários, exploração do globo 3D e agenda de contatos.
 
@@ -20,12 +20,12 @@ Abra um terminal na pasta onde está o arquivo e execute:
 
 **Windows**
 ```powershell
-java -jar horizon-earth-3.0.0.jar
+java -jar horizon-earth-3.0.1.jar
 ```
 
 **Linux**
 ```bash
-java -jar horizon-earth-3.0.0.jar
+java -jar horizon-earth-3.0.1.jar
 ```
 
 Use o pacote gerado para o mesmo sistema operacional do computador. O CI publica um JAR para Windows e outro para Linux, pois o JavaFX inclui componentes nativos específicos da plataforma.
@@ -60,13 +60,13 @@ mvn --batch-mode clean verify
 O arquivo é gerado em:
 
 ```text
-target/horizon-earth-3.0.0.jar
+target/horizon-earth-3.0.1.jar
 ```
 
 O smoke test valida classes, recursos e a inicialização real das tabelas do banco empacotado:
 
 ```bash
-java -jar target/horizon-earth-3.0.0.jar --smoke-test
+java -jar target/horizon-earth-3.0.1.jar --smoke-test
 ```
 
 Resultado esperado:
