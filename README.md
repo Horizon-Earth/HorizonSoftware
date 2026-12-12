@@ -10,105 +10,78 @@ Aplicação desktop JavaFX que reúne os três projetos da equipe em um único p
 
 O login é a porta de entrada. Depois de autenticar, o usuário chega a uma única janela com as abas **Globo 3D** e **Agenda de contatos**. A opção **Sair** encerra a sessão e retorna à tela de autenticação.
 
-## Requisitos
+## Para executar o aplicativo
 
-- JDK 17 ou superior.
-- Maven 3.8 ou superior.
-- MySQL 8 ou superior em execução.
-- Conexão com a internet para busca geográfica, dados meteorológicos e login Google.
+O pacote distribuído contém as dependências Java, JavaFX e o banco local H2. Não é necessário instalar MySQL, Docker, Maven, configurar senhas de banco ou executar scripts SQL.
 
-## Preparar os bancos de dados
+**Único requisito externo:** Java Runtime (JRE) 17 ou superior instalado no computador.
 
-Os dois bancos foram mantidos separados para preservar os esquemas originais e evitar migrações destrutivas.
+Abra um terminal na pasta onde está o arquivo e execute:
 
-Crie o banco e a tabela do LoginSystem:
-
-```bash
-mysql -u root -p < database/login/schema.sql
+**Windows**
+```powershell
+java -jar horizon-earth-3.0.0.jar
 ```
 
-Crie a estrutura da Agenda:
-
+**Linux**
 ```bash
-mysql -u root -p < database/agenda/schema.sql
+java -jar horizon-earth-3.0.0.jar
 ```
 
-### Configurar o LoginSystem
+Use o pacote gerado para o mesmo sistema operacional do computador. O CI publica um JAR para Windows e outro para Linux, pois o JavaFX inclui componentes nativos específicos da plataforma.
 
-Copie `resources/db.properties.example` para `resources/db.properties` e preencha os valores do seu MySQL. O arquivo real é ignorado pelo Git e não deve ser publicado.
+## Banco de dados automático
 
-É possível sobrescrever as propriedades por variáveis de ambiente:
+No primeiro uso, o aplicativo cria automaticamente as tabelas de login e de contatos. Os dados ficam salvos localmente na pasta do usuário:
 
-- `LOGINSYSTEM_DB_URL`
-- `LOGINSYSTEM_DB_USER`
-- `LOGINSYSTEM_DB_PASSWORD`
+- Windows: `%USERPROFILE%\\.horizon-earth\\data`
+- Linux: `~/.horizon-earth/data`
 
-### Configurar a Agenda
+O banco é persistente: fechar e abrir o programa novamente não apaga contas nem contatos. Não há servidor externo para configurar.
 
-A Agenda aceita as variáveis:
+Os arquivos em `database/login/` e `database/agenda/` documentam a estrutura criada pelo próprio aplicativo. **Não precisam ser executados manualmente.**
 
-- `AGENDA_DB_URL` (padrão: `jdbc:mysql://localhost:3306/agenda_contatos`)
-- `AGENDA_DB_USER` (padrão: `root`)
-- `AGENDA_DB_PASSWORD`
+## Login com Google (opcional)
 
-Para compatibilidade com a versão anterior da Agenda, `DB_SENHA` continua sendo aceita como alternativa para a senha.
+O cadastro e o login tradicionais funcionam sem configurar serviços externos. A autenticação Google é opcional e exige credenciais OAuth 2.0 próprias do tipo **Aplicativo para computador (Desktop)**. Sem essas credenciais, basta usar usuário e senha.
 
-### Login com Google (opcional)
+## Globo e dados meteorológicos
 
-Copie `resources/google.properties.example` para `resources/google.properties` e configure as credenciais OAuth 2.0 do tipo **Aplicativo para computador (Desktop)**. Sem essas credenciais, o login local continua disponível. Nunca publique o Client Secret.
+A pesquisa de locais e a consulta meteorológica precisam de conexão com a internet. O banco local, o cadastro, o login tradicional e a Agenda não precisam de internet depois que o JAR e o Java estiverem disponíveis.
 
-## Executar durante o desenvolvimento
+## Testes e geração do JAR (desenvolvimento)
 
-Na raiz do projeto:
+Para compilar e executar os testes automatizados:
 
 ```bash
-mvn clean javafx:run
+mvn --batch-mode clean verify
 ```
 
-## Testar e gerar o JAR
-
-Executar os testes e construir o artefato:
-
-```bash
-mvn clean verify
-```
-
-O JAR integrado é gerado em:
+O arquivo é gerado em:
 
 ```text
 target/horizon-earth-3.0.0.jar
 ```
 
-Executar o JAR:
-
-```bash
-java -jar target/horizon-earth-3.0.0.jar
-```
-
-O JAR empacota as dependências Java e os recursos do projeto. Como JavaFX inclui bibliotecas nativas específicas do sistema operacional, use o artefato produzido para o mesmo sistema em que ele será executado. O fluxo de CI gera artefatos separados para Windows e Linux.
-
-A verificação de empacotamento usada pelo CI pode ser executada manualmente:
+O smoke test valida classes, recursos e a inicialização real das tabelas do banco empacotado:
 
 ```bash
 java -jar target/horizon-earth-3.0.0.jar --smoke-test
 ```
 
-O teste de fumaça verifica se classes e recursos essenciais dos três módulos estão presentes no JAR. Ele não substitui um teste visual da interface nem uma validação de conexão com os bancos.
+Resultado esperado:
 
-## Testes automatizados
-
-```bash
-mvn test
+```text
+HORIZON_DATABASE_OK
+HORIZON_SMOKE_TEST_OK
 ```
-
-Os testes unitários da Agenda não exigem MySQL. O teste de interface original só é habilitado quando a variável `DISPLAY` está definida e requer ambiente gráfico e banco de dados preparado.
 
 ## Estrutura principal
 
 ```text
 src/main/java/
 ├── br/edu/principal/                 # Aplicação e globo 3D
-├── loginsystem/                      # Autenticação e sessão
+├── loginsystem/                      # Autenticação, sessão e banco local
 └── com/mycompany/agendacontatos/     # Agenda de contatos
 
 resources/
@@ -118,14 +91,6 @@ resources/
 └── com/mycompany/agendacontatos/     # FXML, CSS e imagens da Agenda
 
 database/
-├── login/                            # Schema e migração do LoginSystem
-└── agenda/                           # Schema da Agenda
+├── login/                            # Documentação do esquema de usuários
+└── agenda/                           # Documentação do esquema de contatos
 ```
-
-## Observações operacionais
-
-- O login e a Agenda usam bancos distintos: `loginsystem` e `agenda_contatos`.
-- O globo e a consulta meteorológica não dependem do MySQL.
-- O histórico de lugares recentes continua em `~/.horizon-earth/recentes.json`.
-- O login Google é opcional; o login local não depende da configuração OAuth.
-- As credenciais reais ficam fora do controle de versão.
