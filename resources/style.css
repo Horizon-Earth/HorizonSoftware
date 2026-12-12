@@ -1,166 +1,127 @@
-/* ============================================================
-   Horizon Earth - Folha de estilos (v1.3.0)
-   Tema: card central flutuante sobre fundo acinzentado
-   ============================================================ */
+/* Horizon — interface de autenticação em modo escuro. */
 
-/* ----- Fundo da janela (fora do card) ----- */
 .fundo-janela {
-    -fx-background-color: #7e7e92;
+    -fx-background-color: #0b101b;
 }
 
-/* ----- Card central ----- */
-.card-central {
-    -fx-background-color: #262636;
-    -fx-background-radius: 20;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 30, 0, 0, 10);
+.layout-login {
+    -fx-background-color: #0b101b;
 }
-
-/* ==================== LADO ESQUERDO (imagem) ==================== */
-
-.painel-imagem {
-    -fx-background-color: #101a33;
-    -fx-background-radius: 20 0 0 20;
-    -fx-min-width: 400;
-    -fx-min-height: 560;
-}
-
-.logo-card {
-    -fx-font-size: 20px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
-}
-
-.botao-pilula {
-    -fx-background-color: rgba(255, 255, 255, 0.15);
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 12px;
-    -fx-background-radius: 20;
-    -fx-padding: 8 16 8 16;
-    -fx-cursor: hand;
-}
-
-.botao-pilula:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.28);
-}
-
-.nome-marca-card {
-    -fx-font-size: 34px;
-    -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
-}
-
-.slogan-card {
-    -fx-font-size: 13px;
-    -fx-text-fill: #b8c4de;
-}
-
-/* ==================== LADO DIREITO (formulário) ==================== */
 
 .painel-formulario {
-    -fx-background-color: #262636;
-    -fx-background-radius: 0 20 20 0;
+    -fx-background-color: #0b101b;
+}
+
+.painel-espacial {
+    -fx-background-color: #03070e;
+    -fx-border-color: #1b2639 transparent transparent #1b2639;
+    -fx-border-width: 0 0 0 1;
 }
 
 .titulo-card {
-    -fx-font-size: 36px;
+    -fx-font-family: "SansSerif";
+    -fx-font-size: 42px;
     -fx-font-weight: bold;
-    -fx-text-fill: #ffffff;
+    -fx-text-fill: #f5f7fb;
+}
+
+.subtitulo-login {
+    -fx-font-size: 17px;
+    -fx-text-fill: #aab6ca;
+    -fx-padding: 0 0 26 0;
 }
 
 .texto-card {
     -fx-font-size: 13px;
-    -fx-text-fill: #9aa3b8;
+    -fx-text-fill: #aab6ca;
 }
 
 .link-card {
     -fx-font-size: 13px;
-    -fx-text-fill: #9d8df1;
+    -fx-font-weight: bold;
+    -fx-text-fill: #78b4ff;
     -fx-border-color: transparent;
+    -fx-padding: 0;
 }
 
 .link-card:hover {
-    -fx-text-fill: #b9aef7;
+    -fx-text-fill: #a4ceff;
 }
 
 .label-card {
-    -fx-font-size: 12px;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
-    -fx-text-fill: #c9d1e0;
+    -fx-text-fill: #c7d0df;
 }
 
 .campo-card {
-    -fx-background-color: #323244;
-    -fx-background-radius: 8;
-    -fx-border-color: #44445c;
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
-    -fx-text-fill: #ffffff;
-    -fx-prompt-text-fill: #7c86a0;
-    -fx-font-size: 13px;
-    -fx-pref-height: 46;
-    -fx-padding: 0 44 0 14;
+    -fx-background-color: #0d1523;
+    -fx-background-radius: 9;
+    -fx-border-color: #2d3b54;
+    -fx-border-radius: 9;
+    -fx-border-width: 1.5;
+    -fx-text-fill: #f4f7fc;
+    -fx-prompt-text-fill: #77869f;
+    -fx-font-size: 15px;
+    -fx-pref-height: 54;
+    -fx-padding: 0 48 0 48;
 }
 
 .campo-card:focused {
-    -fx-border-color: #9d8df1;
+    -fx-border-color: #60a5fa;
+}
+
+.campo-com-icone {
+    -fx-padding: 0 16 0 48;
 }
 
 .caixa-senha-card {
-    -fx-background-color: #323244;
-    -fx-background-radius: 8;
-    -fx-border-color: #44445c;
-    -fx-border-radius: 8;
-    -fx-border-width: 1;
+    -fx-background-color: #0d1523;
+    -fx-background-radius: 9;
+    -fx-border-color: #2d3b54;
+    -fx-border-radius: 9;
+    -fx-border-width: 1.5;
 }
 
-.caixa-senha-card:focused {
-    -fx-border-color: #9d8df1;
+.icone-campo {
+    -fx-opacity: 0.78;
 }
 
 .botao-principal {
-    -fx-background-color: #7c6cf0;
-    -fx-text-fill: #ffffff;
-    -fx-font-size: 14px;
+    -fx-background-color: #60a5fa;
+    -fx-text-fill: #08111e;
+    -fx-font-size: 16px;
     -fx-font-weight: bold;
-    -fx-background-radius: 8;
+    -fx-background-radius: 9;
     -fx-cursor: hand;
 }
 
 .botao-principal:hover {
-    -fx-background-color: #9484f5;
+    -fx-background-color: #7bb6ff;
+}
+
+.botao-principal:disabled {
+    -fx-opacity: 0.65;
 }
 
 .botao-olho {
     -fx-background-color: transparent;
     -fx-cursor: hand;
-    -fx-padding: 2 6 2 2;
+    -fx-padding: 2 12 2 8;
 }
 
-/* ----- Divisor "ou entre com" ----- */
-.linha-divisora {
-    -fx-background-color: #44445c;
-    -fx-min-height: 1;
-    -fx-max-height: 1;
-}
-
-.texto-divisor {
-    -fx-font-size: 12px;
-    -fx-text-fill: #7c86a0;
-}
-
-/* ----- Botões sociais ----- */
 .botao-social {
     -fx-background-color: transparent;
-    -fx-border-color: #55556e;
-    -fx-border-radius: 8;
+    -fx-border-color: #2d3b54;
+    -fx-border-radius: 9;
     -fx-border-width: 1;
-    -fx-text-fill: #c9d1e0;
-    -fx-font-size: 13px;
+    -fx-text-fill: #d3dceb;
+    -fx-font-size: 14px;
     -fx-font-weight: bold;
     -fx-pref-height: 44;
     -fx-cursor: hand;
 }
 
 .botao-social:hover {
-    -fx-background-color: #323244;
+    -fx-background-color: #131e2e;
 }
