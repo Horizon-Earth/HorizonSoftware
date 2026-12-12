@@ -98,7 +98,7 @@ public final class BancoDados {
 
             String arquivo = pastaDados.resolve("horizon-earth")
                     .toString()
-                    .replace('\\\\', '/');
+                    .toString().replace((char) 92, '/');
 
             return "jdbc:h2:file:" + arquivo
                     + ";MODE=MySQL"
