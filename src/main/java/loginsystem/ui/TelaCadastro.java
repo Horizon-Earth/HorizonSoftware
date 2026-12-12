@@ -101,7 +101,7 @@ public class TelaCadastro {
                     Alertas.mostrarErroBanco();
                 }
             });
-            Thread thread = new Thread(tarefa, "cadastro-mysql");
+            Thread thread = new Thread(tarefa, "cadastro-local");
             thread.setDaemon(true);
             thread.start();
         });
