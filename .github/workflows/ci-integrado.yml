@@ -4,9 +4,11 @@ on:
   push:
     branches:
       - feature/ycarus-integracao-final
+      - fix/jar-autonomo-cadastro
   pull_request:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -36,7 +38,7 @@ jobs:
       - name: Compilar, executar testes e empacotar
         run: mvn --batch-mode --no-transfer-progress clean verify
 
-      - name: Verificar classes e recursos dentro do JAR
+      - name: Verificar classes, recursos e banco dentro do JAR
         run: java -jar target/horizon-earth-3.0.0.jar --smoke-test
 
       - name: Publicar JAR da plataforma
