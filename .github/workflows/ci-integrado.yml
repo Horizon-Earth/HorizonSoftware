@@ -39,12 +39,12 @@ jobs:
         run: mvn --batch-mode --no-transfer-progress clean verify
 
       - name: Verificar classes, recursos e banco dentro do JAR
-        run: java -jar target/horizon-earth-3.0.1.jar --smoke-test
+        run: java -jar target/horizon-earth-3.0.2.jar --smoke-test
 
       - name: Publicar JAR da plataforma
         uses: actions/upload-artifact@v4
         with:
-          name: horizon-earth-3.0.1-${{ runner.os }}
-          path: target/horizon-earth-3.0.1.jar
+          name: horizon-earth-3.0.2-${{ runner.os }}
+          path: target/horizon-earth-3.0.2.jar
           if-no-files-found: error
           retention-days: 14

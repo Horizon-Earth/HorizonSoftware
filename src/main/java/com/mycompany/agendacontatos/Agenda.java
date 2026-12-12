@@ -3,6 +3,7 @@ package com.mycompany.agendacontatos;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Agenda {
 
@@ -13,7 +14,7 @@ public class Agenda {
     }
 
     Agenda(ContatoDAO contatoDAO) {
-        this.contatoDAO = contatoDAO;
+        this.contatoDAO = Objects.requireNonNull(contatoDAO);
     }
 
     public void adicionarContato(Contato contato) throws SQLException {
@@ -21,11 +22,17 @@ public class Agenda {
             throw new IllegalArgumentException("O contato não pode ser nulo.");
         }
 
+        validarDados(contato.getNome(), contato.getTelefone());
+
+        contato.setNome(contato.getNome().trim());
+        contato.setTelefone(contato.getTelefone().trim());
+        contato.setEmail(normalizarEmail(contato.getEmail()));
+
         contatoDAO.salvar(contato);
     }
 
     public List<Contato> listarContatos() throws SQLException {
-        return contatoDAO.listar();
+        return new ArrayList<>(contatoDAO.listar());
     }
 
     public boolean removerContato(Contato contato) throws SQLException {
@@ -41,17 +48,7 @@ public class Agenda {
             throw new IllegalArgumentException("Informe o texto da busca.");
         }
 
-        List<Contato> encontrados = new ArrayList<>();
-        String busca = texto.trim().toLowerCase(java.util.Locale.ROOT);
-
-        for (Contato contato : contatoDAO.listar()) {
-            if (contato.getNome() != null &&
-                    contato.getNome().toLowerCase(java.util.Locale.ROOT).contains(busca)) {
-                encontrados.add(contato);
-            }
-        }
-
-        return encontrados;
+        return new ArrayList<>(contatoDAO.buscarPorNome(texto));
     }
 
     public void editarContato(
@@ -64,10 +61,41 @@ public class Agenda {
             throw new IllegalArgumentException("O contato não pode ser nulo.");
         }
 
-        contato.setNome(nome);
-        contato.setTelefone(telefone);
-        contato.setEmail(email);
+        validarDados(nome, telefone);
 
-        contatoDAO.editar(contato);
+        String nomeAnterior = contato.getNome();
+        String telefoneAnterior = contato.getTelefone();
+        String emailAnterior = contato.getEmail();
+
+        contato.setNome(nome.trim());
+        contato.setTelefone(telefone.trim());
+        contato.setEmail(normalizarEmail(email));
+
+        try {
+            contatoDAO.editar(contato);
+        } catch (SQLException erro) {
+            contato.setNome(nomeAnterior);
+            contato.setTelefone(telefoneAnterior);
+            contato.setEmail(emailAnterior);
+            throw erro;
+        }
+    }
+
+    private void validarDados(String nome, String telefone) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("O nome é obrigatório.");
+        }
+
+        if (telefone == null || telefone.isBlank()) {
+            throw new IllegalArgumentException("O telefone é obrigatório.");
+        }
+    }
+
+    private String normalizarEmail(String email) {
+        if (email == null || email.isBlank()) {
+            return null;
+        }
+
+        return email.trim();
     }
 }
